@@ -165,6 +165,12 @@ include:
   - files
 exclude:
   - "_publications/*-paper-title-number-*.md"
+  # Keep the original Academic Pages examples out of the blog and feed.
+  - _posts/2012-08-14-blog-post-1.md
+  - _posts/2013-08-14-blog-post-2.md
+  - _posts/2014-08-14-blog-post-3.md
+  - _posts/2015-08-14-blog-post-4.md
+  - _posts/2199-01-01-future-post.md
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache
@@ -234,6 +240,10 @@ collections:
     permalink: /:collection/:path/
 
 
+# Use the opening Markdown heading as the title of each post.
+titles_from_headings:
+  collections: true
+
 # These settings control how pages and collections are included in the site
 defaults:
   # _posts
@@ -241,12 +251,9 @@ defaults:
       path: ""
       type: posts
     values:
-      layout: single
-      author_profile: true
-      read_time: true
-      comments: true
-      share: true
-      related: true
+      layout: post
+      permalink: /blog/:year/:month/:day/:slug/
+      strip_title: true
   # _pages
   - scope:
       path: ""
@@ -306,6 +313,7 @@ timezone: Etc/UTC # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 # Plugins
 plugins:
+  - jekyll-titles-from-headings
   - jekyll-feed
   - jekyll-gist
   - jekyll-paginate
@@ -315,6 +323,7 @@ plugins:
 
 # Mimic GitHub Pages with --safe
 whitelist:
+  - jekyll-titles-from-headings
   - jekyll-feed
   - jekyll-gist
   - jekyll-paginate
