@@ -223,6 +223,10 @@ kramdown:
 
 # These settings control the types of collections used by the template
 collections:
+  # The publishing workflow pairs *blog-en.md files with their originals.
+  translations:
+    output: true
+    permalink: /blog/:year/:month/:day/:slug/en/
   teaching:
     output: true
     permalink: /:collection/:path/
@@ -250,6 +254,14 @@ defaults:
     values:
       layout: post
       permalink: /blog/:year/:month/:day/:slug/
+      lang: zh-Hans
+      strip_title: true
+  - scope:
+      path: ""
+      type: translations
+    values:
+      layout: post
+      lang: en
       strip_title: true
   # _pages
   - scope:

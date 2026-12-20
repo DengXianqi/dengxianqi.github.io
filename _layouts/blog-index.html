@@ -1,0 +1,31 @@
+---
+layout: default
+---
+
+<main id="main">
+  <div class="archive blog-index">
+    <header class="blog-index__header">
+      <h1 class="page__title">{{ page.title }}</h1>
+      {% include blog-language.html zh="/blog/" en="/blog/en/" %}
+    </header>
+
+    {% for post in site.posts %}
+      {% assign entry = post %}
+      {% if page.lang == "en" %}
+        {% assign en_path = post.path | replace_first: "_posts/", "_translations/" %}
+        {% assign entry = site.translations | where: "path", en_path | first | default: post %}
+      {% endif %}
+      {% assign year = post.date | date: "%Y" %}
+      {% if year != previous_year %}
+        <h2 class="archive__subtitle" id="{{ year }}">{{ year }}</h2>
+        {% assign previous_year = year %}
+      {% endif %}
+      <article class="blog-entry">
+        <time lang="en" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d" }}</time>
+        <h3><a lang="{{ entry.lang }}" href="{{ entry.url | relative_url }}">{{ entry.title | escape_once }}</a></h3>
+      </article>
+    {% else %}
+      <p>No posts yet. In the meantime, <a href="{{ '/research/' | relative_url }}">explore my research</a>.</p>
+    {% endfor %}
+  </div>
+</main>

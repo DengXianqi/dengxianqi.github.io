@@ -25,24 +25,8 @@ jobs:
           persist-credentials: false
       - uses: actions/configure-pages@v6
 
-      - name: Supply missing post dates in the runner's checkout
-        shell: bash
-        run: |
-          shopt -s nullglob globstar
-          for post in _posts/**/*blog.md; do
-            [[ -f "$post" ]] || continue
-            name=${post##*/}
-            [[ $name =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}- ]] && continue
-
-            # Follow renames, but a copy of the template starts a new article.
-            first_date=$(git --literal-pathspecs log -1 --follow --diff-filter=AC --format=%as -- "$post")
-            dated="${post%/*}/$first_date-$name"
-            if [[ -z "$first_date" || -e "$dated" ]]; then
-              echo "Cannot date $post. Check its Git history or choose a unique filename." >&2
-              exit 1
-            fi
-            mv -- "$post" "$dated"
-          done
+      - name: Prepare posts and their English translations
+        run: ruby .github/prepare-blog.rb
 
       - uses: actions/jekyll-build-pages@v1
       - uses: actions/upload-pages-artifact@v5

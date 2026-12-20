@@ -1,3 +1,18 @@
 <script type="module" src="{{ base_path }}/assets/js/main.min.js"></script>
 
+<script>
+  /* Remember the reader's choice for navigation without redirecting shared URLs. */
+  document.querySelectorAll('.blog-language a').forEach(link => {
+    link.addEventListener('click', () => {
+      try { localStorage.setItem('blogLanguage', link.hreflang); } catch {}
+    });
+  });
+  window.addEventListener('pageshow', () => {
+    let language;
+    try { language = localStorage.getItem('blogLanguage'); } catch { return; }
+    const home = language === 'en' ? '{{ "/blog/en/" | relative_url }}' : '{{ "/blog/" | relative_url }}';
+    document.querySelectorAll('[data-blog-home]').forEach(link => { link.href = home; });
+  });
+</script>
+
 {% include analytics.html %}

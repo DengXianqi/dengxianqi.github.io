@@ -2,12 +2,27 @@
 layout: default
 ---
 
+{% if page.lang == "en" %}
+  {% assign zh_path = page.path | replace_first: "_translations/", "_posts/" %}
+  {% assign original = site.posts | where: "path", zh_path | first %}
+  {% assign zh_url = original.url %}
+  {% assign en_url = page.url %}
+  {% assign index_url = "/blog/en/" %}
+{% else %}
+  {% assign en_path = page.path | replace_first: "_posts/", "_translations/" %}
+  {% assign translation = site.translations | where: "path", en_path | first %}
+  {% assign zh_url = page.url %}
+  {% assign en_url = translation.url %}
+  {% assign index_url = "/blog/" %}
+{% endif %}
+
 <main id="main">
   <article class="blog-post">
     <header>
       <div class="blog-post__meta">
-        <a href="{{ '/blog/' | relative_url }}"><span aria-hidden="true">←</span> All posts</a>
-        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+        <a href="{{ index_url | relative_url }}" lang="en"{% unless en_url %} data-blog-home{% endunless %}><span aria-hidden="true">←</span> All posts</a>
+        {% include blog-language.html zh=zh_url en=en_url %}
+        <time lang="en" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
       </div>
       <h1 class="page__title">{{ page.title | escape_once }}</h1>
     </header>

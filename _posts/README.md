@@ -2,8 +2,19 @@
 
 1. [Create a file in `_posts`](https://github.com/DengXianqi/dengxianqi.github.io/new/master/_posts) or copy [sample_template.md](sample_template.md).
 2. Choose a unique filename ending in lowercase `blog.md`, such as `masking-blog.md`.
-3. Write a single `#` heading in English or Chinese. Leave a blank line before the first paragraph. The blog lists the date and title of each post, grouped by year.
+3. Start the Chinese post with a single `#` heading. Leave a blank line before the first paragraph. The blog lists the date and title of each post, grouped by year.
 4. Commit to `master`. The [publishing workflow](https://github.com/DengXianqi/dengxianqi.github.io/actions/workflows/pages.yml) updates the [blog](https://dengxianqi.github.io/blog/) and [feed](https://dengxianqi.github.io/feed.xml).
+
+## Optional English translation
+
+Add `-en` immediately before `.md` in the same folder. Write the English title as the first `#` heading and the translated body below it. You can add the translation in a later commit.
+
+| Chinese original | English translation |
+| --- | --- |
+| `2026-12-20-blog.md` | `2026-12-20-blog-en.md` |
+| `masking-blog.md` | `masking-blog-en.md` |
+
+The [English blog](https://dengxianqi.github.io/blog/en/) uses the original publication date and shows the Chinese post until a translation is available. Each translated article has an `en/` URL under its original URL. Only the original enters the Atom feed. An English file without its matching original stays unpublished.
 
 ## Dates and URLs
 
@@ -29,4 +40,4 @@ Read about [my masking project](/research/#learned-masking) or see [all publicat
 
 ## Site setup
 
-In [Settings → Pages](https://github.com/DengXianqi/dengxianqi.github.io/settings/pages), set **Build and deployment → Source** to **GitHub Actions** once. The workflow uses the full Git history to supply dates before Jekyll builds the site. A plain local Jekyll build only sees posts that already have dates in their filenames.
+In [Settings → Pages](https://github.com/DengXianqi/dengxianqi.github.io/settings/pages), set **Build and deployment → Source** to **GitHub Actions** once. To preview both languages locally, run `ruby .github/prepare-blog.rb` in a fresh disposable checkout with full Git history before running Jekyll. The script creates dated copies and a temporary `_translations` collection.
