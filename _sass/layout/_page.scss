@@ -12,9 +12,7 @@
   animation-delay: 0.35s;
 
   &:has(> .sidebar) {
-    @include breakpoint($x-large) {
-      max-width: $x-large;
-    }
+    max-width: $x-large;
   }
 }
 
@@ -22,8 +20,15 @@
   .sidebar + & {
     @include breakpoint($large) {
       @include span(10 of 12 last);
+
+      .page__inner-wrap {
+        // Match the single-column content width inside #main's side padding.
+        max-width: calc(#{$large} - 2em);
+      }
+    }
+
+    @include breakpoint($sidebar-screen-min-width) {
       @include prefix(0.5 of 12);
-      @include suffix(2 of 12);
     }
   }
 
@@ -35,6 +40,21 @@
     .page__share {
       @include full();
     }
+  }
+}
+
+.about-me > p,
+.research-content > p {
+  text-align: justify;
+  hyphens: auto;
+}
+
+.research-interests {
+  padding-left: 1.25em;
+
+  li {
+    margin-bottom: 0.8em;
+    text-wrap: pretty;
   }
 }
 

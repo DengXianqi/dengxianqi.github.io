@@ -7,23 +7,21 @@ redirect_from:
   - /about.html
 ---
 
-I’m Xianqi Deng, a PhD student in Computer Science at the University at Albany (SUNY), advised by Prof. Petko Bogdanov.
+<div class="about-me" markdown="1">
 
-I study how machine learning models connect molecular structure to physical properties. My current work uses reinforcement learning to decide which parts of a molecular string to hide during language model pretraining. I also work on identifying molecules from infrared spectra and designing DNA sequences for fluorescent nanomaterials.
+I’m Xianqi Deng, a PhD student in Computer Science at the University at Albany (SUNY), advised by Prof. Petko Bogdanov. I develop machine learning methods to study how molecular structure shapes physical properties. My work includes identifying molecules from infrared spectra and designing DNA sequences that tune the color of light emitted by silver nanoclusters.
 
-Research
-======
-<div class="research-links" markdown="1">
-
-1. [Learning which molecular tokens to mask]({{ '/research/' | relative_url }}#learned-masking)
-2. [Predicting sequence properties from token embeddings]({{ '/research/' | relative_url }}#token-geometry)
-3. [Designing DNA for fluorescent silver nanoclusters]({{ '/research/' | relative_url }}#dna-design)
-4. [Modeling molecular energies and electronic structure]({{ '/research/' | relative_url }}#molecular-energies)
-5. [Identifying molecules from infrared spectra]({{ '/research/' | relative_url }}#infrared-spectra)
-
-**Course project** · [Graph-conditioned LoRA for molecular language models]({{ '/research/' | relative_url }}#graph-lora)
+I’m currently exploring how molecular language models learn relationships between distant parts of a molecule. I use reinforcement learning to choose which tokens to mask together during pretraining, then evaluate how those choices affect the model’s ability to predict molecular properties.
 
 </div>
+
+## Research Interests
+
+- **Representation Learning** — Molecular Language Models, and Graph Neural Networks.
+- **Reinforcement Learning** — Policy Gradient Methods, and Policy Transfer.
+- **Generative Modeling** — Conditional Generation, and Biological Sequence Design.
+- **AI for Chemistry** — Computational Spectroscopy, and Quantum Chemistry.
+{: .research-interests}
 
 <!--
 This is the front page of a website that is powered by the [Academic Pages template](https://github.com/academicpages/academicpages.github.io) and hosted on GitHub pages. [GitHub pages](https://pages.github.com) is a free service in which websites are built and hosted from code and data stored in a GitHub repository, automatically updating when a new commit is made to the repository. This template was forked from the [Minimal Mistakes Jekyll Theme](https://mmistakes.github.io/minimal-mistakes/) created by Michael Rose, and then extended to support the kinds of content that academics have: publications, talks, teaching, a portfolio, blog posts, and a dynamically-generated CV. Incidentally, these same features make it a great template for anyone that needs to show off a professional template!
