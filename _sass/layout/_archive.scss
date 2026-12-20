@@ -9,9 +9,11 @@
     @include span(12 of 12);
   }
 
-  @include breakpoint($large) {
-    @include span(10 of 12 last);
-    @include prefix(0.5 of 12);
+  .sidebar + & {
+    @include breakpoint($large) {
+      @include span(10 of 12 last);
+      @include prefix(0.5 of 12);
+    }
   }
 
   a {
@@ -28,8 +30,6 @@
 }
 
 .research-content {
-  max-width: 76ch;
-
   h2 {
     scroll-margin-top: calc(#{$masthead-height} + 1rem);
   }
