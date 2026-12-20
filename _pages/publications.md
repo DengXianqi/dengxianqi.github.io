@@ -5,7 +5,7 @@ permalink: /publications/
 author_profile: true
 ---
 
-[Google Scholar]({{ site.author.googlescholar }}) 
+[Google Scholar]({{ site.author.googlescholar }}) \\
 <sup>#</sup>&nbsp;First or co-first author · <sup>\*</sup>&nbsp;Corresponding author
 
 ## 2026
