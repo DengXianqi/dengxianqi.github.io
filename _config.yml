@@ -163,14 +163,11 @@ include:
   - .htaccess
   - _pages
   - files
+  # Jekyll checks included filenames before excluded paths in _posts/.
+  - "*blog.md"
 exclude:
   - "_publications/*-paper-title-number-*.md"
-  # Keep the original Academic Pages examples out of the blog and feed.
-  - _posts/2012-08-14-blog-post-1.md
-  - _posts/2013-08-14-blog-post-2.md
-  - _posts/2014-08-14-blog-post-3.md
-  - _posts/2015-08-14-blog-post-4.md
-  - _posts/2199-01-01-future-post.md
+  - "_posts/*"
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache
