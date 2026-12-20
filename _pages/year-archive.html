@@ -17,16 +17,9 @@ redirect_from:
     {% endif %}
     <article class="blog-entry">
       <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d" }}</time>
-      <div>
-        <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape_once }}</a></h3>
-        {% assign summary = post.excerpt | strip_html | normalize_whitespace | truncate: 180 %}
-        {% if summary != "" %}<p>{{ summary | escape_once }}</p>{% endif %}
-      </div>
+      <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape_once }}</a></h3>
     </article>
   {% else %}
     <p>No posts yet. In the meantime, <a href="{{ '/research/' | relative_url }}">explore my research</a>.</p>
   {% endfor %}
-  <a class="blog-feed" href="{{ '/feed.xml' | relative_url }}" type="application/atom+xml">
-    <i class="fas fa-rss" aria-hidden="true"></i> Subscribe via Atom
-  </a>
 </div>

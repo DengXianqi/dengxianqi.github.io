@@ -2,7 +2,7 @@
 
 1. [Create a file in `_posts`](https://github.com/DengXianqi/dengxianqi.github.io/new/master/_posts) or copy [sample_template.md](sample_template.md).
 2. Choose a unique filename ending in lowercase `blog.md`, such as `masking-blog.md`.
-3. Write a single `#` heading in English or Chinese. Leave a blank line before the first paragraph, which becomes the preview.
+3. Write a single `#` heading in English or Chinese. Leave a blank line before the first paragraph. The blog lists the date and title of each post, grouped by year.
 4. Commit to `master`. The [publishing workflow](https://github.com/DengXianqi/dengxianqi.github.io/actions/workflows/pages.yml) updates the [blog](https://dengxianqi.github.io/blog/) and [feed](https://dengxianqi.github.io/feed.xml).
 
 ## Dates and URLs
