@@ -17,6 +17,7 @@ url                      : https://dengxianqi.github.io # The base hostname & pr
                                                            # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "https://github.com/DengXianqi/dengxianqi.github.io"
+cv_pdf                   : "/files/CV_Xianqi_Deng_.pdf"
 
 # Site Author - The following control what appear as part of the author content on the side bar.
 #               If a field is blank the icon and link will not appear, otherwise it will be shown.
@@ -35,7 +36,7 @@ author:
   # Academic websites
   academia         : # URL
   arxiv            : # URL - Update with the correct link to your profile
-  googlescholar    : "https://scholar.google.com/citations?user=kv3qzPoAAAAJ&hl"
+  googlescholar    : "https://scholar.google.com/citations?user=kv3qzPoAAAAJ&hl=en"
   inspire-hep      : # URL
   impactstory      : # URL
   orcid            : "https://orcid.org/0000-0002-6526-7190"
@@ -163,6 +164,7 @@ include:
   - _pages
   - files
 exclude:
+  - "_publications/*-paper-title-number-*.md"
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache

@@ -27,6 +27,42 @@
   }
 }
 
+.research-content {
+  max-width: 76ch;
+
+  h2 {
+    scroll-margin-top: calc(#{$masthead-height} + 1rem);
+  }
+
+  nav ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6em 1em;
+    padding: 0;
+    list-style: none;
+    font-size: 0.94em;
+
+    @include breakpoint($small) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  nav li {
+    margin: 0;
+  }
+}
+
+.research-links a,
+.research-content a {
+  color: inherit;
+  text-decoration-color: var(--global-link-color);
+  text-underline-offset: 0.17em;
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
 .archive__subtitle {
   margin: 1.414em 0 0;
   padding-bottom: 0.5em;
