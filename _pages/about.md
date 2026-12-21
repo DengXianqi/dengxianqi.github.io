@@ -21,7 +21,7 @@ I am always open to discussions and collaborations at the intersection of machin
 
 </div>
 
-## Future Research Directions
+<div class="Future Research Directions" markdown="1">
 
 Looking ahead, I am interested in two complementary research directions that aim to advance how AI systems learn and contribute to scientific discovery.
 
@@ -29,6 +29,7 @@ Looking ahead, I am interested in two complementary research directions that aim
 
 **Agentic AI for Scientific Discovery.** I am interested in developing autonomous AI agents that can actively participate in the scientific discovery process. In particular, I plan to explore how AI agents can integrate scientific knowledge, reasoning, and computational tools to formulate hypotheses, design experiments, and iteratively refine their understanding through feedback from simulations and experiments. My long-term vision is to build AI systems that can collaborate with scientists to explore complex scientific search spaces and accelerate the discovery of new knowledge.
 
+</div>
 
 ## Research Interests
 
