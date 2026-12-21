@@ -9,9 +9,15 @@ redirect_from:
 
 <div class="about-me" markdown="1">
 
-I’m Xianqi Deng, a PhD student in Computer Science at the University at Albany (SUNY), advised by Prof. Petko Bogdanov. I develop machine learning methods to study how molecular structure shapes physical properties. My work includes identifying molecules from infrared spectra and designing DNA sequences that tune the color of light emitted by silver nanoclusters.
+I am a Ph.D. student in Computer Science at the University at Albany, SUNY, advised by Prof. Petko Bogdanov in the Data Mining and Machine Learning Lab (DMMlab). I received my B.E. in Computer Science and Technology from North Minzu University in 2024.
 
-I’m currently exploring how molecular language models learn relationships between distant parts of a molecule. I use reinforcement learning to choose which tokens to mask together during pretraining, then evaluate how those choices affect the model’s ability to predict molecular properties.
+My research broadly focuses on **machine learning for scientific discovery**, with particular interests in reinforcement learning, representation learning, and generative modeling. My long-term goal is to develop generalizable machine learning methods for scientific problems.
+
+My current research focuses on **learning adaptive masking strategies for molecular language model pretraining through reinforcement learning**. I am interested in how we can improve the pretraining process by allowing models to learn which tokens to mask together. As the language model evolves during pretraining, the masking policy adapts to identify increasingly challenging combinations of tokens. Through this work, I aim to encourage molecular language models to capture more complex structural dependencies and learn more informative molecular representations.
+
+I have also explored how the geometry of token embeddings can be leveraged for property prediction across molecules, proteins, and DNA. My previous research includes generative modeling for DNA design, graph neural networks for quantum chemistry, and molecular structure identification from infrared spectra.
+
+I am always open to discussions and collaborations at the intersection of machine learning and science.
 
 </div>
 
