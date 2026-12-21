@@ -21,15 +21,13 @@ I am always open to discussions and collaborations at the intersection of machin
 
 </div>
 
-<div class="Future Research Directions" markdown="1">
+## Future Research Directions
 
 Looking ahead, I am interested in two complementary research directions that aim to advance how AI systems learn and contribute to scientific discovery.
 
 **Learning What to Predict in Self-Supervised Learning.** Building on my current work on adaptive masking, I plan to investigate a broader question of how learning systems can autonomously determine what to predict at different stages of training. I am particularly interested in extending learnable masking strategies beyond masked language modeling to more general self-supervised learning frameworks, such as Joint Embedding Predictive Architectures (JEPA). My goal is to develop adaptive learning mechanisms that dynamically construct prediction tasks based on the evolving capabilities of a model, potentially improving representation quality, sample efficiency, and generalization across modalities.
 
 **Agentic AI for Scientific Discovery.** I am interested in developing autonomous AI agents that can actively participate in the scientific discovery process. In particular, I plan to explore how AI agents can integrate scientific knowledge, reasoning, and computational tools to formulate hypotheses, design experiments, and iteratively refine their understanding through feedback from simulations and experiments. My long-term vision is to build AI systems that can collaborate with scientists to explore complex scientific search spaces and accelerate the discovery of new knowledge.
-
-</div>
 
 ## Research Interests
 
