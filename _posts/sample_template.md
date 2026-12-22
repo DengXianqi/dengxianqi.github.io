@@ -1,6 +1,6 @@
 ---
 date: 2026-12-21
-categories: [personal]/[research]/[technical]/[reading]/[academic]/[career]
+categories: [personal],[research],[technical],[reading],[academic],[career]
 ---
 
 # Heading
