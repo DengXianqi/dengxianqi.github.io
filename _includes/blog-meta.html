@@ -7,7 +7,10 @@
   {% assign minutes = prose | strip_newlines | remove: " " | size | divided_by: 300.0 %}
 {% endif %}
 <div class="blog-meta" lang="en">
-  <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%B %-d, %Y" }}</time>
+  <time datetime="{{ include.post.date | date_to_xmlschema }}">
+    <span class="blog-meta__date-full">{{ include.post.date | date: "%B %-d, %Y" }}</span>
+    <span class="blog-meta__date-short">{{ include.post.date | date: "%b %-d, %Y" }}</span>
+  </time>
   {% if include.category %}
     <span class="blog-meta__category">{{ include.category | escape_once }}</span>
   {% endif %}
