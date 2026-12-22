@@ -20,7 +20,7 @@ Each translation keeps the original date and has an `en/` URL under the original
 
 Reading time is estimated from the selected language, using 300 characters per minute for Chinese and the site's `words_per_minute` for English.
 
-## Categories
+## Blog Categories
 
 Set `categories` at the top of the Chinese Markdown file, before the title. The English translation inherits the full list unless its own front matter specifies `categories` or `category`. The header displays the first category (default `personal`) and the footer links to all assigned categories.
 
