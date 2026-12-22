@@ -2,7 +2,7 @@
 
 1. [Create a file in `_posts`](https://github.com/DengXianqi/dengxianqi.github.io/new/master/_posts) or copy [sample_template.md](sample_template.md).
 2. Choose a unique filename ending in lowercase `blog.md`, such as `masking-blog.md`.
-3. Start the Chinese post with a single `#` heading. Leave a blank line before the first paragraph. The blog lists the date and title of each post, grouped by year.
+3. Start the Chinese post with a single `#` heading. Leave a blank line before the first paragraph. The blog lists posts newest first and shows only the titles, publication date and estimated reading time.
 4. Commit to `master`. The [publishing workflow](https://github.com/DengXianqi/dengxianqi.github.io/actions/workflows/pages.yml) updates the [blog](https://dengxianqi.github.io/blog/) and [feed](https://dengxianqi.github.io/feed.xml).
 
 ## Optional English translation
@@ -14,7 +14,11 @@ Add `-en` immediately before `.md` in the same folder. Write the English title a
 | `2026-12-20-blog.md` | `2026-12-20-blog-en.md` |
 | `masking-blog.md` | `masking-blog-en.md` |
 
-The [English blog](https://dengxianqi.github.io/blog/en/) uses the original publication date and shows the Chinese post until a translation is available. Each translated article has an `en/` URL under its original URL. Only the original enters the Atom feed. An English file without its matching original stays unpublished.
+The [Chinese index](https://dengxianqi.github.io/blog/) and [English index](https://dengxianqi.github.io/blog/en/) each list a post once. The English title opens the translation and the Chinese title opens the original. Readers can also switch languages above the article. Until you add a translation, only the Chinese title appears.
+
+Each translation keeps the original date and has an `en/` URL under the original URL. Only the original enters the Atom feed. An English file without its matching original stays unpublished.
+
+Reading time is estimated from the selected language, using 300 characters per minute for Chinese and the site's `words_per_minute` for English. The article header displays the first category from the post's front matter, or `personal` by default.
 
 ## Dates and URLs
 

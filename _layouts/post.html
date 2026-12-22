@@ -5,30 +5,45 @@ layout: default
 {% if page.lang == "en" %}
   {% assign zh_path = page.path | replace_first: "_translations/", "_posts/" %}
   {% assign original = site.posts | where: "path", zh_path | first %}
-  {% assign zh_url = original.url %}
-  {% assign en_url = page.url %}
+  {% assign translation = page %}
   {% assign index_url = "/blog/en/" %}
 {% else %}
+  {% assign original = page %}
   {% assign en_path = page.path | replace_first: "_posts/", "_translations/" %}
   {% assign translation = site.translations | where: "path", en_path | first %}
-  {% assign zh_url = page.url %}
-  {% assign en_url = translation.url %}
   {% assign index_url = "/blog/" %}
 {% endif %}
 
 <main id="main">
   <article class="blog-post">
     <header>
-      <div class="blog-post__meta">
-        <a href="{{ index_url | relative_url }}" lang="en"{% unless en_url %} data-blog-home{% endunless %}><span aria-hidden="true">←</span> All posts</a>
-        {% include blog-language.html zh=zh_url en=en_url %}
-        <time lang="en" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
-      </div>
-      <h1 class="page__title">{{ page.title | escape_once }}</h1>
+      <h1 class="page__title blog-title">
+        {% if translation %}
+          <span lang="en">{{ translation.title | escape_once }}</span>
+          <span class="blog-title__separator" aria-hidden="true"> / </span>
+        {% endif %}
+        <span lang="zh-Hans">{{ original.title | escape_once }}</span>
+      </h1>
+      {% assign category = page.categories.first | default: original.categories.first | default: "personal" %}
+      {% include blog-meta.html post=page category=category %}
+      {% include blog-language.html zh=original.url en=translation.url %}
     </header>
     <div class="page__content">
       {{ content }}
     </div>
     {% include page__taxonomy.html %}
+    <footer class="blog-post__footer">
+      <a href="{{ index_url | relative_url }}" lang="en"{% unless translation %} data-blog-home{% endunless %}><span aria-hidden="true">←</span> Back to Blog</a>
+      {% if page.previous or page.next %}
+        <nav aria-label="Adjacent posts">
+          {% if page.previous %}
+            <a rel="prev" href="{{ page.previous.url | relative_url }}">← {{ page.previous.title | escape_once }}</a>
+          {% endif %}
+          {% if page.next %}
+            <a rel="next" href="{{ page.next.url | relative_url }}">{{ page.next.title | escape_once }} →</a>
+          {% endif %}
+        </nav>
+      {% endif %}
+    </footer>
   </article>
 </main>

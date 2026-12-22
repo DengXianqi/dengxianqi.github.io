@@ -2,7 +2,7 @@
 
 <script>
   /* Remember the reader's choice for navigation without redirecting shared URLs. */
-  document.querySelectorAll('.blog-language a').forEach(link => {
+  document.querySelectorAll('.blog-language a, .blog-entry a[hreflang]').forEach(link => {
     link.addEventListener('click', () => {
       try { localStorage.setItem('blogLanguage', link.hreflang); } catch {}
     });

@@ -1,0 +1,15 @@
+{% assign prose = include.post.content | strip_html | strip %}
+{% if include.post.lang == "en" %}
+  {% assign rate = site.words_per_minute | default: 160 | times: 1.0 %}
+  {% assign minutes = prose | number_of_words | divided_by: rate %}
+{% else %}
+  {% comment %}Chinese text has few spaces. Estimate 300 characters per minute.{% endcomment %}
+  {% assign minutes = prose | strip_newlines | remove: " " | size | divided_by: 300.0 %}
+{% endif %}
+<div class="blog-meta" lang="en">
+  <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%B %-d, %Y" }}</time>
+  {% if include.category %}
+    <span class="blog-meta__category">{{ include.category | escape_once }}</span>
+  {% endif %}
+  <span>{{ minutes | round | at_least: 1 }} min read</span>
+</div>
