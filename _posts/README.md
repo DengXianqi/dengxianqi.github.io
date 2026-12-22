@@ -18,7 +18,19 @@ The [Chinese index](https://dengxianqi.github.io/blog/) and [English index](http
 
 Each translation keeps the original date and has an `en/` URL under the original URL. Only the original enters the Atom feed. An English file without its matching original stays unpublished.
 
-Reading time is estimated from the selected language, using 300 characters per minute for Chinese and the site's `words_per_minute` for English. The article header displays the first category from the post's front matter, or `personal` by default.
+Reading time is estimated from the selected language, using 300 characters per minute for Chinese and the site's `words_per_minute` for English.
+
+## Categories
+
+Set `categories` at the top of the Chinese Markdown file, before the title. The English translation inherits the full list unless its own front matter specifies `categories` or `category`. The header displays the first category (default `personal`) and the footer links to all assigned categories.
+
+```markdown
+---
+categories: [personal, research, academic]
+---
+
+# 准备在下一年的尝试
+```
 
 ## Dates and URLs
 

@@ -44,6 +44,10 @@ Dir.glob("_posts/**/*blog.md").each do |original|
   FileUtils.mkdir_p(File.dirname(target))
   metadata = translation.except("date", "slug", "permalink", "lang", "layout")
   metadata.merge!(source.slice("date", "slug"))
+  # The article footer reads the translated document's own categories.
+  unless metadata.key?("categories") || metadata.key?("category")
+    metadata.merge!(source.slice("categories", "category"))
+  end
   header = metadata.empty? ? "---\n" : YAML.dump(metadata)
   File.write(target, header + "---\n" + body)
 end
