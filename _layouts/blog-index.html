@@ -6,25 +6,56 @@ layout: default
   <div class="archive blog-index">
     <h1 class="page__title" lang="en">{{ page.title | escape_once }}</h1>
 
-    {% for post in site.posts %}
-      {% assign en_path = post.path | replace_first: "_posts/", "_translations/" %}
-      {% assign translation = site.translations | where: "path", en_path | first %}
-      {% assign entry = post %}
-      {% if page.lang == "en" and translation %}
-        {% assign entry = translation %}
-      {% endif %}
-      <article class="blog-entry">
-        <h2 class="blog-title">
+    {% comment %}Collect categories from both languages while pairing each post only once.{% endcomment %}
+    {% assign all_categories = "" | split: "," %}
+    {% capture entries %}
+      {% for post in site.posts %}
+        {% assign en_path = post.path | replace_first: "_posts/", "_translations/" %}
+        {% assign translation = site.translations | where: "path", en_path | first %}
+        {% assign entry = post %}
+        {% if page.lang == "en" and translation %}
+          {% assign entry = translation %}
+        {% endif %}
+        {% if page.filter_categories %}
+          {% assign categories = post.categories %}
           {% if translation %}
-            <a lang="en" hreflang="en" href="{{ translation.url | relative_url }}">{{ translation.title | escape_once }}</a>
-            <span class="blog-title__separator" aria-hidden="true"> / </span>
+            {% assign categories = categories | concat: translation.categories | uniq %}
           {% endif %}
-          <a lang="zh-Hans" hreflang="zh-Hans" href="{{ post.url | relative_url }}">{{ post.title | escape_once }}</a>
-        </h2>
-        {% include blog-meta.html post=entry %}
-      </article>
-    {% else %}
-      <p>No posts yet. In the meantime, <a href="{{ '/research/' | relative_url }}">explore my research</a>.</p>
-    {% endfor %}
+          {% if categories == empty %}
+            {% assign categories = "personal" | split: "," %}
+          {% endif %}
+          {% assign all_categories = all_categories | concat: categories %}
+          {% capture slugs %}{% for category in categories %}{{ category | slugify }} {% endfor %}{% endcapture %}
+        {% endif %}
+        <article class="blog-entry"{% if page.filter_categories %} data-categories="{{ slugs | strip | escape }}"{% endif %}>
+          <h2 class="blog-title">
+            {% if translation %}
+              <a lang="en" hreflang="en" href="{{ translation.url | relative_url }}">{{ translation.title | escape_once }}</a>
+              <span class="blog-title__separator" aria-hidden="true"> / </span>
+            {% endif %}
+            <a lang="zh-Hans" hreflang="zh-Hans" href="{{ post.url | relative_url }}">{{ post.title | escape_once }}</a>
+          </h2>
+          {% include blog-meta.html post=entry %}
+        </article>
+      {% else %}
+        <p>No posts yet. In the meantime, <a href="{{ '/research/' | relative_url }}">explore my research</a>.</p>
+      {% endfor %}
+    {% endcapture %}
+
+    {% if page.filter_categories and all_categories.size > 0 %}
+      <div class="blog-filters" role="group" aria-label="Filter posts by category" lang="en" hidden>
+        <button type="button" aria-pressed="true">All</button>
+        {% assign category_names = all_categories | uniq | sort_natural %}
+        {% assign seen = "" | split: "," %}
+        {% for category in category_names %}
+          {% assign slug = category | slugify %}
+          {% if slug == empty or seen contains slug %}{% continue %}{% endif %}
+          {% assign seen = seen | push: slug %}
+          <button type="button" id="{{ slug | escape }}" aria-pressed="false">{{ category | escape_once }}</button>
+        {% endfor %}
+      </div>
+      <script defer src="{{ '/assets/js/blog-categories.js' | relative_url }}"></script>
+    {% endif %}
+    {{ entries }}
   </div>
 </main>
