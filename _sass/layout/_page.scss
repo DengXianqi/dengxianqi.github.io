@@ -14,6 +14,16 @@
   &:has(> .sidebar) {
     max-width: $x-large;
   }
+
+  &:has(.page__title > .section-icon) {
+    $section-gap: 1em;
+    margin-top: $section-gap;
+
+    // Keep the fixed profile aligned with the illustrated heading.
+    > .sidebar {
+      top: $section-gap;
+    }
+  }
 }
 
 .page {
@@ -62,12 +72,18 @@
   margin-top: 0;
   line-height: 1;
 
+  &:has(> .section-icon),
+  .blog-index & {
+    margin-bottom: 0.4em;
+    padding-bottom: 0.55em;
+    border-bottom: 1px solid var(--global-border-color);
+  }
+
   &:has(> .section-icon) {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    margin-bottom: 0.5rem;
 
     & + p,
     & + h2 {
