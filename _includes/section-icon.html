@@ -1,0 +1,4 @@
+{% assign icon = site.data.section_icons[page.url] %}
+{% if icon %}
+  <img class="section-icon" src="{{ icon | prepend: '/images/' | relative_url }}" width="80" height="80" alt="">
+{% endif %}

@@ -4,7 +4,10 @@ layout: default
 
 <main id="main">
   <div class="archive blog-index">
-    <h1 class="page__title" lang="en">{{ page.title | escape_once }}</h1>
+    <h1 class="page__title" lang="en">
+      {{ page.title | escape_once }}
+      {% include section-icon.html %}
+    </h1>
 
     {% comment %}Collect categories from both languages while pairing each post only once.{% endcomment %}
     {% assign all_categories = "" | split: "," %}

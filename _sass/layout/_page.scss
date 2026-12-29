@@ -62,6 +62,26 @@
   margin-top: 0;
   line-height: 1;
 
+  &:has(> .section-icon) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+
+    & + p,
+    & + h2 {
+      margin-top: 0;
+    }
+  }
+
+  .section-icon {
+    flex: none;
+    width: clamp(62px, 6.25vw, 80px);
+    height: auto;
+    border-radius: 24%;
+  }
+
   & + .page__meta {
     margin-top: -0.5em;
   }
